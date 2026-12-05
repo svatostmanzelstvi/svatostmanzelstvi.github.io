@@ -1,0 +1,116 @@
+/* Barvy a písma webu Svátost manželství */
+:root{
+  --svestka:#3a2141; --svestka2:#5a3462; --zlata:#c9973f; --zlata-svetla:#e8c98a;
+  --text:#22172a; --mut:#6b5d72; --karta:#f7f2f8; --cara:#e8dcec; --bila:#fff;
+  --serif:Lora,Georgia,serif; --sans:"Source Sans 3",system-ui,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;font:17px/1.6 var(--sans);color:var(--text);background:var(--bila);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(28px,6vw,40px);color:var(--svestka)}
+h3{font-size:21px;color:var(--svestka)}
+h4{margin:14px 0 2px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--zlata)}
+p{margin:0 0 1em}
+a{color:var(--svestka)}
+.obal{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+section.obal{padding:64px 20px}
+.stitek{display:inline-block;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--zlata);margin:0 0 8px}
+.vedle{max-width:640px;color:var(--mut);font-size:18px}
+.mut{color:var(--mut)}
+
+/* Horní lišta */
+.lista{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--cara)}
+.logo{display:flex;align-items:center;gap:8px;padding:10px 20px 4px;text-decoration:none;font:600 18px var(--serif);color:var(--svestka);max-width:1040px;margin:0 auto}
+.logo svg{width:34px;fill:none;stroke-width:12}
+.logo svg circle:first-child{stroke:var(--zlata)}.logo svg circle:last-child{stroke:var(--svestka)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:6px 20px 10px;max-width:1040px;margin:0 auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;font-size:15px;font-weight:600;color:var(--svestka);border:1px solid var(--cara);border-radius:99px;padding:7px 14px;transition:background .2s}
+nav a:hover,nav a:focus-visible{background:var(--karta)}
+
+/* Úvod */
+.hero{position:relative;overflow:hidden;color:#fff;padding:56px 0 64px;
+  background:radial-gradient(120% 90% at 100% 0%,#7a4a82 0%,transparent 55%),linear-gradient(140deg,var(--svestka),var(--svestka2))}
+.hero h1{font-size:clamp(38px,10vw,68px);max-width:720px}
+.nadtitul{color:var(--zlata-svetla);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:14px}
+.perex{font-size:19px;max-width:560px;color:#f1e6f3}
+.kruhy{position:absolute;fill:none;stroke-width:4;pointer-events:none}
+.hero .kruhy{right:-60px;bottom:-30px;width:min(70vw,460px);opacity:.35}
+.kruhy circle:first-child{stroke:var(--zlata)}.kruhy circle:last-child{stroke:var(--zlata-svetla)}
+@media (prefers-reduced-motion:no-preference){
+  .hero .kruhy circle{animation:dych 7s ease-in-out infinite}
+  .hero .kruhy circle:last-child{animation-delay:-3.5s}
+  @keyframes dych{50%{transform:translateX(6px)}}
+}
+.terminy{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}
+.termin{display:grid;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:14px 18px;min-width:220px;flex:1 1 220px;max-width:320px}
+.termin .misto{color:var(--zlata-svetla);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.termin strong{font:600 20px var(--serif)}
+
+/* Tlačítka */
+.tlacitka{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;font-weight:600;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.btn.zlate{background:var(--zlata);color:var(--text)}
+.btn.obrys{color:#fff;border:1px solid rgba(255,255,255,.55)}
+.btn.mala{min-height:42px;padding:0 18px;background:var(--svestka);color:#fff;margin-top:6px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--zlata);outline-offset:2px}
+
+/* Karty a mřížky */
+.uvodni{font:500 italic clamp(20px,4vw,24px)/1.4 var(--serif);color:var(--svestka);max-width:720px;margin-bottom:28px}
+.mrizka3,.mrizka2{display:grid;gap:16px}
+@media(min-width:720px){.mrizka3{grid-template-columns:repeat(3,1fr)}.mrizka2{grid-template-columns:repeat(2,1fr)}}
+.karta{background:var(--karta);border-radius:20px;padding:24px;border-top:4px solid var(--zlata)}
+.karta .ikona{color:var(--zlata);font-size:22px}
+.pozadi{background:linear-gradient(180deg,var(--karta),#fff)}
+.misto-karta{background:#fff;border:1px solid var(--cara);border-top:4px solid var(--zlata)}
+.cas{font-weight:600;color:var(--svestka)}
+
+/* Kroky */
+.kroky{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px;counter-reset:k}
+@media(min-width:720px){.kroky{grid-template-columns:repeat(5,1fr)}}
+.kroky li{counter-increment:k;background:#fff;border:1px solid var(--cara);border-radius:18px;padding:18px;display:grid;gap:2px}
+.kroky li::before{content:counter(k);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--svestka);color:var(--zlata-svetla);font-weight:600;margin-bottom:8px}
+.kroky b{color:var(--svestka);font-size:18px}
+.kroky span{color:var(--mut);font-size:16px}
+
+/* Témata (rozbalovací) */
+.akordeon{display:grid;gap:10px;margin-top:24px;max-width:780px}
+details{background:var(--karta);border-radius:16px;padding:0 18px;border:1px solid transparent;transition:border-color .2s}
+details[open]{border-color:var(--cara);background:#fff}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;min-height:60px;font-weight:600;font-size:18px;color:var(--svestka)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font-size:24px;color:var(--zlata);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+summary .c{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--svestka);color:var(--zlata-svetla);font-size:15px}
+details p{color:var(--mut);padding:0 0 16px 44px;margin:0}
+
+/* Slib */
+.slib{background:var(--svestka);color:#fff;text-align:center}
+.slib blockquote{margin:8px auto 0;max-width:760px;font:500 italic clamp(20px,4.4vw,28px)/1.5 var(--serif)}
+.slib blockquote::before{content:"„";display:block;font-size:64px;line-height:.6;color:var(--zlata)}
+
+/* Lidé */
+.osoba{display:flex;gap:16px;background:#fff;border:1px solid var(--cara);border-radius:20px;padding:22px}
+.avatar{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:600 22px var(--serif);color:var(--zlata-svetla);background:linear-gradient(140deg,var(--svestka),var(--svestka2))}
+.osoba img.avatar{object-fit:cover}
+.role{color:var(--zlata);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.06em;margin:-4px 0 8px}
+
+/* Výzva / kontakt */
+.vyzva{position:relative;overflow:hidden;background:linear-gradient(140deg,var(--svestka),var(--svestka2));color:#fff;border-radius:28px;padding:40px 26px}
+.vyzva h2{color:#fff}
+.vyzva p{color:#f1e6f3;max-width:560px}
+.vyzva .kruhy{right:-50px;top:-30px;width:260px;opacity:.25}
+
+footer{background:#1d1222;color:#e8dcec;padding:32px 0;font-size:15px}
+footer p{margin:0 0 4px}footer .mut{color:#a996b0}
+
+/* Objevování při posouvání */
+.anim .odhal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.anim .odhal.videt{opacity:1;transform:none}
+.mrizka3 .odhal:nth-child(2),.kroky .odhal:nth-child(2){transition-delay:.08s}
+.mrizka3 .odhal:nth-child(3),.kroky .odhal:nth-child(3){transition-delay:.16s}
+.kroky .odhal:nth-child(4){transition-delay:.24s}.kroky .odhal:nth-child(5){transition-delay:.32s}
+.spojeni{margin:0;font-size:16px;overflow-wrap:anywhere}.spojeni a{font-weight:600}
